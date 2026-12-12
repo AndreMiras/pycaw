@@ -6,7 +6,7 @@ To be more specific:
 It needs to be imported before any other pycaw or comtypes import.
 
 
-Reserved Atrributes
+Reserved Attributes
 -------------------
 Note that certain methods and attributes are reserved for the magic module.
     Please look into the source code of MagicApp for more information.

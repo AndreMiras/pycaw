@@ -6,7 +6,7 @@ To be more specific:
 It needs to be imported before any other pycaw or comtypes import.
 
 
-Reserved Atrributes
+Reserved Attributes
 -------------------
 Note that certain methods and attributes are reserved for the magic module.
     Please look into the source code for more information.
@@ -88,7 +88,7 @@ class MagicManager(COMObject):
 
     -   unregister all (still active) sessions from callback at shutdown
 
-    -   OnSessionCreated is fired by Windows everytime a new session registers
+    -   OnSessionCreated is fired by Windows every time a new session registers
     """
 
     _com_interfaces_ = (IAudioSessionNotification,)
@@ -541,7 +541,7 @@ class MagicSession(_MagicAudioControl):
 
         Every new MagicSession needs to have a magic_root_session.
 
-        instead of passing it visible as argument trough the inherited class
+        instead of passing it visible as argument through the inherited class
         back to the super().__init(new_magic_root_session) -
 
         the new_magic_root_session it is transferred by setting
