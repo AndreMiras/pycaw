@@ -8,6 +8,10 @@
 - Expand Mypy coverage to public callback adapters and subclass hooks
 - Add AudioDevice.muted property for reading and setting the mute state as a bool (@ahmetberber)
 
+### Fixed
+
+- Stop the simple audio volume example test from muting every audio session on the host, refs #65 (@ahmetberber)
+
 ## [20260927]
 
 ### Fixed
