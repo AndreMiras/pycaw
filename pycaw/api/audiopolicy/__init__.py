@@ -1,9 +1,10 @@
 from ctypes import HRESULT, POINTER, c_float, c_uint32
-from ctypes.wintypes import BOOL, DWORD, INT, LPCWSTR, LPWSTR
+from ctypes.wintypes import BOOL, DWORD, INT, LPCWSTR
 
 from comtypes import COMMETHOD, GUID, IUnknown
 
 from ..audioclient import ISimpleAudioVolume
+from ..depend import CoTaskMemLPWSTR
 
 
 class IAudioSessionEvents(IUnknown):
@@ -82,7 +83,12 @@ class IAudioSessionControl(IUnknown):
         # HRESULT GetState ([out] AudioSessionState *pRetVal);
         COMMETHOD([], HRESULT, "GetState", (["out"], POINTER(DWORD), "pRetVal")),
         # HRESULT GetDisplayName([out] LPWSTR *pRetVal);
-        COMMETHOD([], HRESULT, "GetDisplayName", (["out"], POINTER(LPWSTR), "pRetVal")),
+        COMMETHOD(
+            [],
+            HRESULT,
+            "GetDisplayName",
+            (["out"], POINTER(CoTaskMemLPWSTR), "pRetVal"),
+        ),
         # HRESULT SetDisplayName(
         # [in] LPCWSTR Value,
         # [in] LPCGUID EventContext);
@@ -94,7 +100,9 @@ class IAudioSessionControl(IUnknown):
             (["in"], POINTER(GUID), "EventContext"),
         ),
         # HRESULT GetIconPath([out] LPWSTR *pRetVal);
-        COMMETHOD([], HRESULT, "GetIconPath", (["out"], POINTER(LPWSTR), "pRetVal")),
+        COMMETHOD(
+            [], HRESULT, "GetIconPath", (["out"], POINTER(CoTaskMemLPWSTR), "pRetVal")
+        ),
         # HRESULT SetIconPath(
         # [in] LPCWSTR Value,
         # [in] LPCGUID EventContext);
@@ -141,14 +149,17 @@ class IAudioSessionControl2(IAudioSessionControl):
     _methods_ = (
         # HRESULT GetSessionIdentifier([out] LPWSTR *pRetVal);
         COMMETHOD(
-            [], HRESULT, "GetSessionIdentifier", (["out"], POINTER(LPWSTR), "pRetVal")
+            [],
+            HRESULT,
+            "GetSessionIdentifier",
+            (["out"], POINTER(CoTaskMemLPWSTR), "pRetVal"),
         ),
         # HRESULT GetSessionInstanceIdentifier([out] LPWSTR *pRetVal);
         COMMETHOD(
             [],
             HRESULT,
             "GetSessionInstanceIdentifier",
-            (["out"], POINTER(LPWSTR), "pRetVal"),
+            (["out"], POINTER(CoTaskMemLPWSTR), "pRetVal"),
         ),
         # HRESULT GetProcessId([out] DWORD *pRetVal);
         COMMETHOD([], HRESULT, "GetProcessId", (["out"], POINTER(DWORD), "pRetVal")),

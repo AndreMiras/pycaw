@@ -1,8 +1,9 @@
 from ctypes import HRESULT, POINTER
-from ctypes.wintypes import DWORD, LPCWSTR, LPWSTR, UINT
+from ctypes.wintypes import DWORD, LPCWSTR, UINT
 
 from comtypes import COMMETHOD, GUID, IUnknown
 
+from ..depend import CoTaskMemLPWSTR
 from .depend import PROPERTYKEY, IPropertyStore
 
 
@@ -34,7 +35,7 @@ class IMMDevice(IUnknown):
             (["out"], POINTER(POINTER(IPropertyStore)), "ppProperties"),
         ),
         # HRESULT GetId([out] LPWSTR *ppstrId);
-        COMMETHOD([], HRESULT, "GetId", (["out"], POINTER(LPWSTR), "ppstrId")),
+        COMMETHOD([], HRESULT, "GetId", (["out"], POINTER(CoTaskMemLPWSTR), "ppstrId")),
         # HRESULT GetState([out] DWORD *pdwState);
         COMMETHOD([], HRESULT, "GetState", (["out"], POINTER(DWORD), "pdwState")),
     )

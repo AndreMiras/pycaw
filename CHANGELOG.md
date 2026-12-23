@@ -8,6 +8,10 @@
 - Expand Mypy coverage to public callback adapters and subclass hooks
 - Add AudioDevice.muted property for reading and setting the mute state as a bool (@ahmetberber)
 
+### Fixed
+
+- Free the strings returned by GetId, GetDisplayName, GetIconPath, GetSessionIdentifier and GetSessionInstanceIdentifier (@shihaanhussain)
+
 ## [20260927]
 
 ### Fixed
