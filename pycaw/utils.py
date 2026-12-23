@@ -425,8 +425,11 @@ class AudioUtilities:
                 )
 
         for role in roles:
-            hr = policy_config.SetDefaultEndpoint(devId, role.value)
-            if hr != 0:
+            # comtypes raises COMError for failure HRESULTs instead of returning them
+            try:
+                policy_config.SetDefaultEndpoint(devId, role.value)
+            except COMError as e:
                 raise OSError(
-                    f"SetDefaultEndpoint failed for role {role} with HRESULT {hr:#x}"
-                )
+                    f"SetDefaultEndpoint failed for role {role} "
+                    f"with HRESULT {e.hresult & 0xFFFFFFFF:#x}: {e.text}"
+                ) from e

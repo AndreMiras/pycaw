@@ -11,6 +11,7 @@
 ### Fixed
 
 - Free the strings returned by GetId, GetDisplayName, GetIconPath, GetSessionIdentifier and GetSessionInstanceIdentifier (@shihaanhussain)
+- Raise the intended OSError, instead of COMError, when SetDefaultDevice fails (@shihaanhussain)
 
 ## [20260927]
 
