@@ -12,6 +12,10 @@
 
 - Free the strings returned by GetId, GetDisplayName, GetIconPath, GetSessionIdentifier and GetSessionInstanceIdentifier (@shihaanhussain)
 
+### Fixed
+
+- Stop the simple audio volume example test from muting every audio session on the host, refs #65 (@ahmetberber)
+
 ## [20260927]
 
 ### Fixed
