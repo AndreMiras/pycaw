@@ -11,6 +11,7 @@ from unittest import mock
 
 import pytest
 
+from pycaw.constants import ERole
 from pycaw.pycaw import AudioDeviceState, AudioUtilities
 from pycaw.utils import AudioDevice, AudioSession
 
@@ -150,3 +151,21 @@ class TestCore:
 
         control.UnregisterAudioSessionNotification.assert_called_once_with(callback)
         assert session._callback is callback
+
+    def test_set_default_device_unknown_id(self):
+        """An unknown device raises the documented OSError, not a COMError."""
+        unknown_id = "{0.0.0.00000000}.{00000000-0000-0000-0000-000000000000}"
+        with pytest.raises(OSError):
+            AudioUtilities.SetDefaultDevice(unknown_id)
+
+    def test_set_default_device_error_message(self):
+        """The error names the role and the HRESULT, and keeps the COMError."""
+        error = _ctypes.COMError(-2147023728, "Element not found.", None)
+        policy_config = mock.Mock()
+        policy_config.SetDefaultEndpoint.side_effect = [0, error]
+        with mock.patch("comtypes.CoCreateInstance", return_value=policy_config):
+            with pytest.raises(OSError, match="eMultimedia.*0x80070490") as exc_info:
+                AudioUtilities.SetDefaultDevice(
+                    "id", [ERole.eConsole, ERole.eMultimedia]
+                )
+        assert exc_info.value.__cause__ is error
