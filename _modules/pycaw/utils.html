@@ -675,11 +675,14 @@
                 <span class="p">)</span>
 
         <span class="k">for</span> <span class="n">role</span> <span class="ow">in</span> <span class="n">roles</span><span class="p">:</span>
-            <span class="n">hr</span> <span class="o">=</span> <span class="n">policy_config</span><span class="o">.</span><span class="n">SetDefaultEndpoint</span><span class="p">(</span><span class="n">devId</span><span class="p">,</span> <span class="n">role</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">hr</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="c1"># comtypes raises COMError for failure HRESULTs instead of returning them</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">policy_config</span><span class="o">.</span><span class="n">SetDefaultEndpoint</span><span class="p">(</span><span class="n">devId</span><span class="p">,</span> <span class="n">role</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+            <span class="k">except</span> <span class="n">COMError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">OSError</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">"SetDefaultEndpoint failed for role </span><span class="si">{</span><span class="n">role</span><span class="si">}</span><span class="s2"> with HRESULT </span><span class="si">{</span><span class="n">hr</span><span class="si">:</span><span class="s2">#x</span><span class="si">}</span><span class="s2">"</span>
-                <span class="p">)</span></div>
+                    <span class="sa">f</span><span class="s2">"SetDefaultEndpoint failed for role </span><span class="si">{</span><span class="n">role</span><span class="si">}</span><span class="s2"> "</span>
+                    <span class="sa">f</span><span class="s2">"with HRESULT </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">hresult</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mh">0xFFFFFFFF</span><span class="si">:</span><span class="s2">#x</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">text</span><span class="si">}</span><span class="s2">"</span>
+                <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">e</span></div>
 </div>
 
 </pre></div>
